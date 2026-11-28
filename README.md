@@ -1,2 +1,2 @@
-# Samsung-System-Manager-PRO
-Advanced Android System Manager with Shizuku
+# Samsung System Manager PRO
+Első prototípus. A ZIP tartalmát a tároló gyökerébe kell feltölteni, a rejtett .github mappával együtt. Actions → APK build → Artifacts. Shizuku futtatása és engedélyezése szükséges. A deprecated Shizuku newProcess API kompatibilitása nem ellenőrzött. A készülékparancsok jogosultsága eltérhet. Nem root. A teljes mentés/visszaállítás és külön optimalizáló modulok még nem készültek el.
