@@ -34,19 +34,75 @@ public class MainActivity extends Activity {
       .show();
  }
 
+
  void appAction(String title,String command){
-    ask(title,"com.example.app",pkg->{
-       if(pkg.matches("[a-zA-Z0-9_]+(\\.[a-zA-Z0-9_]+)+")){
-          new AlertDialog.Builder(this)
-            .setTitle("Megerősítés")
-            .setMessage(title+": "+pkg)
-            .setPositiveButton("Igen",(d,w)->run(command+pkg))
-            .setNegativeButton("Mégse",null)
-            .show();
-       }else{
-          output.setText("Érvénytelen csomagnév");
+    android.content.pm.PackageManager pm=getPackageManager();
+
+    java.util.List<android.content.pm.ApplicationInfo> apps=
+        pm.getInstalledApplications(
+            android.content.pm.PackageManager.MATCH_DISABLED_COMPONENTS);
+
+    apps.sort((a,b)->pm.getApplicationLabel(a).toString()
+        .compareToIgnoreCase(pm.getApplicationLabel(b).toString()));
+
+    java.util.ArrayList<String> labels=new java.util.ArrayList<>();
+    java.util.ArrayList<String> packages=new java.util.ArrayList<>();
+
+    for(android.content.pm.ApplicationInfo app:apps){
+       if(app.packageName.equals(getPackageName()))continue;
+       if(app.packageName.equals("moe.shizuku.privileged.api"))continue;
+       labels.add(pm.getApplicationLabel(app).toString()
+           +"\n"+app.packageName
+           +(app.enabled?"":" [LETILTVA]"));
+       packages.add(app.packageName);
+    }
+
+    LinearLayout box=new LinearLayout(this);
+    box.setOrientation(1);
+
+    EditText search=new EditText(this);
+    search.setHint("Alkalmazás keresése...");
+    box.addView(search);
+
+    ListView list=new ListView(this);
+    box.addView(list,new LinearLayout.LayoutParams(
+        -1, (int)(400*getResources().getDisplayMetrics().density)));
+
+    ArrayAdapter<String> adapter=new ArrayAdapter<>(
+        this,android.R.layout.simple_list_item_1,labels);
+    list.setAdapter(adapter);
+
+    AlertDialog dialog=new AlertDialog.Builder(this)
+       .setTitle(title)
+       .setView(box)
+       .setNegativeButton("Bezárás",null)
+       .create();
+
+    search.addTextChangedListener(new android.text.TextWatcher(){
+       public void beforeTextChanged(CharSequence s,int st,int c,int a){}
+       public void onTextChanged(CharSequence s,int st,int b,int c){
+          adapter.getFilter().filter(s);
        }
+       public void afterTextChanged(android.text.Editable e){}
     });
+
+    list.setOnItemClickListener((parent,view,pos,id)->{
+       String selected=adapter.getItem(pos);
+       int index=labels.indexOf(selected);
+       if(index<0)return;
+       String pkg=packages.get(index);
+
+       dialog.dismiss();
+
+       new AlertDialog.Builder(this)
+          .setTitle(title)
+          .setMessage(selected+"\n\nBiztosan végrehajtod?")
+          .setPositiveButton("Végrehajtás",(d,w)->run(command+pkg))
+          .setNegativeButton("Mégse",null)
+          .show();
+    });
+
+    dialog.show();
  }
 
  void proModules(){
