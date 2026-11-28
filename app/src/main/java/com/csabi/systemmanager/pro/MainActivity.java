@@ -1,4 +1,5 @@
 package com.csabi.systemmanager.pro;
+import java.lang.Process;
 import android.app.*; import android.os.*; import android.content.pm.PackageManager; import android.graphics.Color; import android.widget.*; import rikka.shizuku.Shizuku; import java.io.*;
 public class MainActivity extends Activity {
  LinearLayout panel; TextView output; EditText input; boolean busy;
