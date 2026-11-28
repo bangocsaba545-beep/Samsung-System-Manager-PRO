@@ -1,5 +1,5 @@
 plugins { id 'com.android.application' }
 android { namespace 'com.csabi.systemmanager.pro'; compileSdk 35
- defaultConfig { applicationId 'com.csabi.systemmanager.pro'; minSdk 26; targetSdk 35; versionCode 4; versionName '1.3' }
+ defaultConfig { applicationId 'com.csabi.systemmanager.pro'; minSdk 26; targetSdk 35; versionCode 20; versionName '2.0' }
 }
 dependencies { implementation 'dev.rikka.shizuku:api:13.1.5'; implementation 'dev.rikka.shizuku:provider:13.1.5' }
