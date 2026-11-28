@@ -2,8 +2,8 @@ package com.csabi.systemmanager.pro;
 import java.lang.Process;
 import android.app.*; import android.os.*; import android.content.pm.PackageManager; import android.graphics.Color; import android.widget.*; import rikka.shizuku.Shizuku; import java.io.*;
 public class MainActivity extends Activity {
- final Shizuku.OnBinderReceivedListener connected=()->runOnUiThread(()->{if(output!=null)output.setText("Shizuku csatlakoztatva. Kérj engedélyt!");});
- final Shizuku.OnBinderDeadListener disconnected=()->runOnUiThread(()->{if(output!=null)output.setText("Shizuku kapcsolat megszakadt.");});
+ final Shizuku.OnBinderReceivedListener connected=()->runOnUiThread(()->{if(this.output!=null)this.output.setText("Shizuku csatlakoztatva. Kérj engedélyt!");});
+ final Shizuku.OnBinderDeadListener disconnected=()->runOnUiThread(()->{if(this.output!=null)this.output.setText("Shizuku kapcsolat megszakadt.");});
  LinearLayout panel; TextView output; EditText input; boolean busy;
  final Shizuku.OnRequestPermissionResultListener listener=(code,result)->runOnUiThread(()->output.setText(result==PackageManager.PERMISSION_GRANTED?"Shizuku engedélyezve":"Engedély megtagadva"));
  public void onCreate(Bundle b){super.onCreate(b); Shizuku.addRequestPermissionResultListener(listener); ScrollView scroll=new ScrollView(this); panel=new LinearLayout(this); panel.setOrientation(1); panel.setPadding(24,48,24,32); panel.setBackgroundColor(0xff080e18); scroll.addView(panel); setContentView(scroll); TextView title=new TextView(this); title.setText("SYSTEM MANAGER PRO\nGalaxy Z Flip6"); title.setTextSize(26); title.setTextColor(0xff00cfff); panel.addView(title); button("Shizuku csatlakozás",()->{try{if(!Shizuku.pingBinder()) output.setText("Indítsd el a Shizukut!"); else if(Shizuku.checkSelfPermission()==0) run("id"); else Shizuku.requestPermission(1); Toast.makeText(this,"Shizuku kapcsolat ellenőrizve",Toast.LENGTH_LONG).show();}catch(Exception e){output.setText(e.toString());}});
